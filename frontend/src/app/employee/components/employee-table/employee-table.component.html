@@ -1,0 +1,52 @@
+<div class="overflow-x-auto">
+  <table class="table">
+    <!-- head -->
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Fecha de nacimiento</th>
+        <th>Género</th>
+        <th>Número de identicación</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- row 1 -->
+      @for (employee of employees(); track employee.employeeId) {
+        <tr>
+          <td>
+            {{ employee.firstName }}
+          </td>
+          <td>
+            {{ employee.lastName }}
+          </td>
+          <td>
+            {{ employee.birthDate }}
+          </td>
+          <td>
+            @if (employee.gender == 'M') {
+              <span class="badge badge-success badge-sm">
+                {{ employee.gender }}
+              </span>
+            }
+            <!--  -->
+            @else {
+              <span class="badge badge-error badge-sm">
+                {{ employee.gender }}
+              </span>
+            }
+          </td>
+          <td>
+            {{ employee.identificationNumber }}
+          </td>
+
+          <th>
+            <a class="btn btn-warning text-accent btn-xs">Modificar</a>
+            <a class="btn btn-error text-accent btn-xs">Eliminar</a>
+          </th>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
